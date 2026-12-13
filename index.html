@@ -1,20 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 
 <head>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.2/p5.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.2/addons/p5.sound.min.js"></script>
-
-
-
-  <link rel="stylesheet" type="text/css" href="style.css">
   <meta charset="utf-8" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>手機體感滾動球</title>
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.2/p5.min.js"></script>
 </head>
 
 <body>
-  <main>
-  </main>
+  <main id="canvas-container"></main>
+
+  <div class="ui-overlay">
+    <button id="start-btn" class="sensor-btn" type="button">
+      點擊啟動手機傾斜與搖晃感測
+    </button>
+
+    <p id="permission-prompt" class="prompt-text">
+      請先點擊左上角按鈕允許感測器
+    </p>
+
+    <p id="hint-text" class="hint-text hidden">
+      傾斜手機控制方向｜用力搖一搖手機換顏色！
+    </p>
+  </div>
+
   <script src="sketch.js"></script>
 </body>
 

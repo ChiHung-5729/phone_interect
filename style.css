@@ -1,7 +1,82 @@
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: rgb(30, 30, 40);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  touch-action: none;
 }
+
+#canvas-container {
+  width: 100%;
+  height: 100%;
+}
+
 canvas {
   display: block;
+}
+
+/* 介面覆蓋層：讓下方的畫布仍可接收觸控事件 */
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 左上角啟動按鈕 */
+.sensor-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 15px;
+  font-size: 16px;
+  color: #ffffff;
+  background-color: #3a3a52;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.sensor-btn:hover {
+  background-color: #4c4c6b;
+}
+
+.sensor-btn:active {
+  transform: scale(0.97);
+}
+
+/* 尚未授權時的中央提示文字 */
+.prompt-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: 90%;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+/* 啟動後的底部操作說明 */
+.hint-text {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  width: 90%;
+  text-align: center;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 隱藏元件用的共用類別 */
+.hidden {
+  display: none;
 }
