@@ -1,29 +1,28 @@
+/* 網頁基本設定 */
 html,
 body {
   margin: 0;
   padding: 0;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
-  background-color: rgb(30, 30, 40);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-  touch-action: none;
-}
-
-#canvas-container {
-  width: 100%;
-  height: 100%;
+  /* 隱藏捲軸，避免手機滑動畫面 */
+  background-color: #1e1e28;
+  /* 深色背景 */
+  font-family: sans-serif;
 }
 
 canvas {
   display: block;
 }
 
-/* 介面覆蓋層：讓下方的畫布仍可接收觸控事件 */
+/* 覆蓋在畫布上方的介面層 */
 .ui-overlay {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  /* 讓滑鼠與觸控可以穿透到下方的畫布 */
 }
 
 /* 左上角啟動按鈕 */
@@ -31,52 +30,48 @@ canvas {
   position: absolute;
   top: 20px;
   left: 20px;
-  padding: 10px 15px;
   font-size: 16px;
-  color: #ffffff;
+  padding: 10px 15px;
+  color: white;
   background-color: #3a3a52;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid white;
   border-radius: 8px;
   cursor: pointer;
   pointer-events: auto;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  /* 按鈕本身要可以被點擊 */
 }
 
 .sensor-btn:hover {
   background-color: #4c4c6b;
 }
 
-.sensor-btn:active {
-  transform: scale(0.97);
-}
-
-/* 尚未授權時的中央提示文字 */
+/* 畫面中央的授權提示文字 */
 .prompt-text {
   position: absolute;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  left: 0;
+  width: 100%;
   margin: 0;
-  width: 90%;
   text-align: center;
   font-size: 18px;
-  color: #ffffff;
+  color: white;
+  transform: translateY(-50%);
+  /* 讓文字精準垂直置中 */
 }
 
-/* 啟動後的底部操作說明 */
+/* 畫面底部的操作說明 */
 .hint-text {
   position: absolute;
   bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  width: 100%;
   margin: 0;
-  width: 90%;
   text-align: center;
   font-size: 15px;
-  color: rgba(255, 255, 255, 0.9);
+  color: white;
 }
 
-/* 隱藏元件用的共用類別 */
+/* 用來隱藏元素的類別（由 JS 切換） */
 .hidden {
   display: none;
 }
