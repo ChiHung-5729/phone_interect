@@ -68,8 +68,8 @@ function draw() {
   }
 
   // 1. 讀取左右傾斜 (rotationY) 與前後傾斜 (rotationX)，轉換成移動速度
-  const speedX = map(rotationY, -45, 45, -30, 30);
-  const speedY = map(rotationX, -45, 45, -30, 30);
+  const speedX = map(rotationY, -45, 45, -100, 100);
+  const speedY = map(rotationX, -45, 45, -100, 100);
 
   // 2. 讓球跟著傾斜方向滾動，並用 constrain() 限制球不要跑出螢幕外
   ballX = constrain(ballX + speedX, BALL_RADIUS, width - BALL_RADIUS);
