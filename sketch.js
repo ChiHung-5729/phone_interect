@@ -52,7 +52,7 @@ function requestAccess() {
 }
 
 function draw() {
-  background(30, 30, 40, 40); // 加上一點半透明背景，讓球移動時有漂亮的殘影！
+  background(30, 30, 40, 10); // 加上一點半透明背景，讓球移動時有殘影
 
   // 如果還沒允許感測器，就先不畫球
   if (permissionGranted == false) {
@@ -60,14 +60,14 @@ function draw() {
   }
 
   // 1. 讀取左右傾斜 (rotationY) 與前後傾斜 (rotationX)，轉換成移動速度
-  let speedX = map(rotationY, -45, 45, -100, 100);
-  let speedY = map(rotationX, -45, 45, -100, 100);
+  let speedX = map(rotationY, -45, 45, -200, 200);
+  let speedY = map(rotationX, -45, 45, -200, 200);
 
   // 2. 讓球跟著傾斜方向滾動，並用 constrain() 限制球不要跑出螢幕外
   ballX = constrain(ballX + speedX, 30, width - 30);
   ballY = constrain(ballY + speedY, 30, height - 30);
 
-  // 3. 畫出體感滾動球
+  // 3. 畫出滾動球
   noStroke();
   fill(ballColor);
   circle(ballX, ballY, 60);
@@ -76,7 +76,7 @@ function draw() {
 // 當手機被「用力搖晃」時自動觸發（p5.js 內建函式）
 function deviceShaken() {
   if (permissionGranted == true) {
-    // 隨機換成一個亮麗的 RGB 顏色
+    // 隨機換顏色
     ballColor = color(random(100, 255), random(100, 255), random(100, 255));
   }
 }
